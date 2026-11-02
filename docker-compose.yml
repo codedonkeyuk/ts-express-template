@@ -1,0 +1,9 @@
+services:
+  api:
+    image: node:22-alpine
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    command: node --experimental-strip-types --watch src/app.ts
+    volumes:
+      - .:/app
