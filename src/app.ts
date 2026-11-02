@@ -1,11 +1,37 @@
-import express, { type Express, type Request, type Response } from "express";
+import express, { type Express } from "express";
+import swaggerUi from "swagger-ui-express";
+import swaggerJsdoc from "swagger-jsdoc";
+import pingRouter from "./routes/ping.ts";
+
+import pkg from "../package.json" with { type: "json" };
 
 const app: Express = express();
+app.use(express.json());
 
-app.get("/", (_req: Request, res: Response) => {
-  res.send("Hello World!");
-});
+const swaggerOptions: swaggerJsdoc.Options = {
+  definition: {
+    openapi: "3.0.3",
+    info: {
+      title: pkg.name || "API",
+      version: pkg.version || "1.0.0",
+      description: pkg.description,
+    },
+  },
+  apis: ["./src/routes/*.ts", "./routes/*.ts"],
+};
 
-app.listen(3000, () => {
-  console.log("🚀 Server is running on http://localhost:3000");
+const openapiSpec = swaggerJsdoc(swaggerOptions);
+
+app.use("/docs", swaggerUi.serve, swaggerUi.setup(openapiSpec));
+
+app.use("/api/ping", pingRouter);
+
+const PORT = process.env.PORT || 3000;
+app.listen(Number(PORT), "0.0.0.0", () => {
+  console.log(
+    `REST API container listening on http://localhost:${PORT}/api/ping`,
+  );
+  console.log(
+    `Dynamic Swagger docs available at http://localhost:${PORT}/docs`,
+  );
 });
