@@ -1,40 +1,28 @@
-# ts-lib-template
+# ts-express-template
 
-Node in 2025 implemented support for TS, no need for transpilers until release. This project runs ts natively, and exports ts via typescript compiler as JS module.
-
-Used node:test for testing, so both tests and src code are using native TS and is **very fast**!
-
-**This code is still early doors, I will test it as I use it in other libraries, but be cautious.**
+This a simple express template for future use. It has typescript, express, Swagger and ZOD preconfigured.
 
 ## Commands
 
-| code               | description                                                                |
-| ------------------ | -------------------------------------------------------------------------- |
-| `npm install`      | install dependencies                                                       |
-| `nvm use`          | use node version specified in projects .nvmrc file. (NVM needs installing) |
-| `npm run test`     | run node:test library                                                      |
-| `npm run coverage` | runs node test coverage report                                             |
-| `npm run clean`    | clean project using prettier                                               |
-| `npm run validate` | validate code using typescript compiler. Does not generate files           |
-| `npm run build`    | build ES module using typescript compiler                                  |
+| code                   | description                                                                |
+| ---------------------- | -------------------------------------------------------------------------- |
+| `npm install`          | install dependencies                                                       |
+| `nvm use`              | use node version specified in projects .nvmrc file. (NVM needs installing) |
+| `npm run test`         | run node:test library                                                      |
+| `npm run coverage`     | runs node test coverage report                                             |
+| `npm run clean`        | clean project using prettier                                               |
+| `npm run validate`     | validate code using typescript compiler. Does not generate files           |
+| `npm run serve`        | Runs the express service                                                   |
+| `docker compose up -d` | Runs the express service within a docker compose image, in detached mode.  |
 
-## General Instructions
+## Run express service
 
-### Update libraries
+When you run `npm run serve` it runs the express service in watch mode.
 
-How to update libraries to the latest
+- You can call ping method directly [http://localhost:3000/api/ping](http://localhost:3000/api/ping).
 
-```bash
-npx npm-check-updates -u
-npm install
-```
+- You can call it through swagger via [http://localhost:3000/docs](http://localhost:3000/docs)
 
-### Update node
+## Deploy it
 
-This project has been set up to use a specific version of node via `.nvmrc` file. Run this command to update to you local version.
-
-```bash
-nvm ls-remote --lts # see latest build
-nvm install node # update to the latest build
-node -v > .nvmrc # this project to the latest
-```
+This service is not designed to be deployed into either docker or npm. Instead its designed to be run by a CI server. I personally use a gitea worker for that.
